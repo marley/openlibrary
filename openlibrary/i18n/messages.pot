@@ -8114,7 +8114,7 @@ msgstr ""
 msgid "%(want_to_read_count)s Want to read"
 msgstr ""
 
-#: StarRatingsComponent.html
+#: StarRatingsComponent.html.jinja
 #, python-format
 msgid "%(average)s (%(count)s rating)"
 msgid_plural "%(average)s (%(count)s ratings)"
