@@ -254,7 +254,7 @@ msgstr ""
 msgid "Not yet imported"
 msgstr ""
 
-#: BookPreview.html PreviewSearchInside.html add_provider.js batch_import_view.html book_providers/read_button.html books/edit/edition.html editpage.html import_preview.html
+#: BookPreview.html.jinja PreviewSearchInside.html add_provider.js batch_import_view.html book_providers/read_button.html books/edit/edition.html editpage.html import_preview.html
 msgid "Preview"
 msgstr ""
 
@@ -7816,16 +7816,12 @@ msgstr[1] ""
 msgid "by an <em>unknown author</em>"
 msgstr ""
 
-#: BookPreviewFloater.html
+#: BookPreviewFloater.html.jinja
 msgid "Preview Book"
 msgstr ""
 
-#: BookPreviewFloater.html
+#: BookPreviewFloater.html.jinja
 msgid "Book Preview"
-msgstr ""
-
-#: BookPreviewFloater.html
-msgid "See more about this book on Archive.org"
 msgstr ""
 
 #: CarouselSkeleton.html.jinja
