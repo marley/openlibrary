@@ -804,7 +804,7 @@ msgstr ""
 msgid "Currently Reading"
 msgstr ""
 
-#: LoanReadForm.html ReadButton.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html books/edit/edition.html openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
+#: LoanReadForm.html ReadButton.html.jinja account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html books/edit/edition.html openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
 msgid "Read"
 msgstr ""
 
@@ -859,7 +859,7 @@ msgstr ""
 msgid "Borrow \"%(title)s\""
 msgstr ""
 
-#: ReadButton.html add_provider.js book_providers/read_button.html books/edit/edition.html borrow/provider_popup_result.html.jinja type/list/embed.html widget.html
+#: ReadButton.html.jinja add_provider.js book_providers/read_button.html books/edit/edition.html borrow/provider_popup_result.html.jinja type/list/embed.html widget.html
 msgid "Borrow"
 msgstr ""
 
@@ -7991,20 +7991,20 @@ msgstr ""
 msgid "Retry without filters?"
 msgstr ""
 
-#: ReadButton.html
+#: ReadButton.html.jinja
+msgid "Read ebook from Internet Archive"
+msgstr ""
+
+#: ReadButton.html.jinja
 msgid "Special Access"
 msgstr ""
 
-#: ReadButton.html
+#: ReadButton.html.jinja
 msgid "Special ebook access from the Internet Archive for patrons with qualifying print disabilities"
 msgstr ""
 
-#: ReadButton.html
+#: ReadButton.html.jinja
 msgid "Borrow ebook from Internet Archive"
-msgstr ""
-
-#: ReadButton.html
-msgid "Read ebook from Internet Archive"
 msgstr ""
 
 #: ReadingOptionsMenu.html.jinja
