@@ -3371,7 +3371,7 @@ msgstr ""
 msgid "Loan Expired"
 msgstr ""
 
-#: ReturnForm.html books/custom_carousel_card.html.jinja
+#: ReturnForm.html.jinja books/custom_carousel_card.html.jinja
 msgid "Return book"
 msgstr ""
 
