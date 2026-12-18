@@ -639,6 +639,61 @@ def login_otp_issue(
     return JSONResponse({"error": result.get("error", "otp_issue_failed")})
 
 
+@router.post("/account/login/otp/redeem")
+async def login_otp_redeem(
+    request: Request,
+    client_ip: ClientIpDep,
+    email: Annotated[str, Form()] = "",
+    otp: Annotated[str, Form()] = "",
+    redirect: Annotated[str, Form()] = "",
+) -> JSONResponse:
+    """Log a patron in with the one-time password the login dialog submitted.
+
+    Sets the same login cookies as the password login and returns the
+    sanitized path the browser navigates to.
+    """
+    if not email or not otp:
+        return JSONResponse({"error": "missing_fields"})
+
+    originating_ip = request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")
+    result = await run_in_threadpool(InternetArchiveAccount.redeem_otp, email, otp, originating_ip=originating_ip)
+    if not result.get("success"):
+        return JSONResponse({"error": result.get("error", "invalid_otp")})
+
+    values = result.get("values", {})
+    # Graceful migration: use S3 keys if redeem_otp returned them directly (current
+    # xauthn behavior); fall through to issue_key once #12942 is deployed to prod.
+    if not (s3_keys := values.get("s3")):
+        s3_keys = await run_in_threadpool(InternetArchiveAccount.issue_s3_key, email=email, token=values.get("token"))
+    if not s3_keys:
+        return JSONResponse({"error": "otp_redeem_incomplete"})
+
+    audit = await _audit_accounts(
+        request,
+        client_ip,
+        email=None,
+        password=None,
+        require_link=True,
+        s3_access_key=s3_keys["access"],
+        s3_secret_key=s3_keys["secret"],
+        test=False,
+    )
+    if error := audit.get("error"):
+        return JSONResponse({"error": error})
+    if not (ol_username := audit.get("ol_username")):
+        return JSONResponse({"error": "undefined_error"})
+
+    redirect_url = _safe_redirect(redirect, default="")
+    # Reject login loops, as web.py did.
+    if not redirect_url or any(path in redirect_url for path in ("/account/login", "/account/create")):
+        redirect_url = "/account/books"
+
+    response = JSONResponse({"success": True, "redirect": redirect_url})
+    audit_email = audit.get("ia_email") or audit.get("ol_email") or ""
+    _set_login_cookies_on_response(response, audit, ol_username, email=audit_email)
+    return response
+
+
 @nonblocking
 @router.post("/account/logout")
 async def logout(request: Request) -> Response:
