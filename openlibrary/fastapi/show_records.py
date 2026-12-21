@@ -86,7 +86,7 @@ class MetaRow(NamedTuple):
 async def marc_record_page(data: bytes, title: str, rows: list[MetaRow], books: list[str], next_url: str | None = None) -> SitePage:
     try:
         record = html.html_record(data)
-    except ValueError, PymarcException:
+    except (ValueError, PymarcException):
         record = None
     body = render_jinja_template(
         "showmarc.html.jinja",
